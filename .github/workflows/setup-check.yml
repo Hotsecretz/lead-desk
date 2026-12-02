@@ -1,0 +1,72 @@
+# Setup check: tests every key and setting, and says how to fix what is wrong.
+#
+# How to use: Actions tab -> "Setup check" (left) -> "Run workflow" -> Run.
+# Open the finished run: the summary shows one line per check:
+#   OK, PROBLEM (with the exact fix) or NOT SET UP (optional).
+# Tick "send_test" to also send a test email, a Telegram message and a
+# push notification to every phone or computer that switched them on.
+#
+# It reads the same secrets and variables as the daily pipeline. It never
+# prints a key, a password or a full email address (this log is public).
+name: Setup check
+
+on:
+  workflow_dispatch:
+    inputs:
+      send_test:
+        description: "Also send a test email, Telegram message and push to every subscribed device"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Check every key and setting
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CUSTOM_AI_KEY: ${{ secrets.CUSTOM_AI_KEY }}
+          CUSTOM_AI_BASE_URL: ${{ vars.CUSTOM_AI_BASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          MAX_AI_CALLS_PER_RUN: ${{ vars.MAX_AI_CALLS_PER_RUN }}
+          CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+          SMTP_HOST: ${{ vars.SMTP_HOST }}
+          SMTP_PORT: ${{ vars.SMTP_PORT || '587' }}
+          SMTP_USER: ${{ vars.SMTP_USER }}
+          SMTP_FROM: ${{ vars.SMTP_FROM }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ALERT_EMAIL: ${{ vars.ALERT_EMAIL }}
+          DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
+          SEND_TEST: ${{ inputs.send_test }}
+        run: |
+          if [ "$SEND_TEST" = "true" ]; then
+            python -m databaiz.doctor --send-test
+          else
+            python -m databaiz.doctor
+          fi
