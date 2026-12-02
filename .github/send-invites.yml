@@ -1,0 +1,57 @@
+# Send tester invites: creates the Supabase login of every tester added in
+# Settings > Testers and editors, and emails each one a temporary password.
+# It also deletes the logins of editors who were removed.
+#
+# How to use: Actions tab -> "Send tester invites" -> "Run workflow". It has
+# no boxes to fill in on purpose: this log is public, so tester addresses
+# are read from the database, never typed here. The daily run does the same
+# job every morning, so this is only for when you do not want to wait.
+#
+# Needs: the DATABASE_URL secret. The Supabase secret key and the email
+# settings can be saved in the dashboard's Settings (or as GitHub secrets).
+name: Send tester invites
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: databaiz-pipeline
+  cancel-in-progress: false
+
+jobs:
+  invites:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Send tester invites
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+          SMTP_HOST: ${{ vars.SMTP_HOST }}
+          SMTP_PORT: ${{ vars.SMTP_PORT || '587' }}
+          SMTP_USER: ${{ vars.SMTP_USER }}
+          SMTP_FROM: ${{ vars.SMTP_FROM }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "Not connected yet: there is no DATABASE_URL secret."
+            exit 0
+          fi
+          python -m databaiz.admin
