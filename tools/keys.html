@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lead Desk · notification keys</title>
+<meta name="color-scheme" content="light dark">
+<style>
+  /* Lead Desk house style ("paper and blue pencil"), with system fonts only:
+     this page must work offline and fetch nothing. */
+  :root { --serif:"Iowan Old Style","Charter","Georgia",serif; --sans:system-ui,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+          --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace;
+          --paper:#F4EFE6; --sheet:#FBF8F2; --inset:#EFE8DC; --ink:#1B1813; --body:#37312A; --muted:#62594D;
+          --rule:#DCD2C2; --control:#857B6C; --pencil:#2648A8; --pencil-ink:#1F3D93; --on-pencil:#FBF8F2;
+          --red:#A3231A; --red-tint:#F5E0DB; --red-line:#E2B3AB; --green:#1C6840; --mark-top:#7D98F0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper:#12110E; --sheet:#1A1814; --inset:#221F1A; --ink:#F1EBDF; --body:#DAD2C4; --muted:#ACA292;
+            --rule:#332F28; --pencil:#9CB0F2; --pencil-ink:#AFC0F6; --on-pencil:#12110E;
+            --red:#F0978A; --red-tint:#341A16; --red-line:#6A3029; --green:#8DCBA1; --mark-top:#2648A8; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--body); font:16px/1.55 var(--sans); -webkit-font-smoothing:antialiased; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 16px 64px; }
+  .mast { display:flex; align-items:center; gap:10px; padding:18px 0 14px; border-bottom:1px solid var(--ink);
+          box-shadow:0 3px 0 -2px var(--paper),0 4px 0 -2px var(--rule); margin-bottom:30px;
+          font-family:var(--serif); font-size:21px; font-weight:600; color:var(--ink); }
+  .mast svg { width:26px; height:26px; }
+  .mast span { margin-left:auto; font:500 11px/1 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  h1 { font-family:var(--serif); font-weight:500; font-size:2.6rem; line-height:1.05; letter-spacing:-.02em; color:var(--ink); margin:0 0 10px; }
+  p.lead { color:var(--muted); margin:0 0 24px; font-size:1.05rem; max-width:60ch; }
+  .card { background:var(--sheet); border:1px solid var(--rule); border-top:2px solid var(--ink); border-radius:0 0 6px 6px; padding:20px; margin:20px 0; }
+  .card h2 { font-family:var(--serif); font-weight:500; font-size:1.35rem; line-height:1.25; color:var(--ink); margin:0 0 6px; }
+  .card p { margin:0 0 12px; color:var(--body); }
+  textarea { width:100%; font:14px/1.5 var(--mono); padding:12px; color:var(--ink);
+             border:1px solid var(--control); border-radius:6px; background:var(--inset); resize:none; overflow-wrap:anywhere; }
+  button { font:600 15px/1 var(--sans); border-radius:6px; min-height:44px; padding:0 18px; cursor:pointer; border:1px solid var(--ink); }
+  button.primary { background:var(--ink); color:var(--paper); }
+  button.primary:hover { background:var(--pencil); border-color:var(--pencil); color:var(--on-pencil); }
+  button.copy { background:var(--sheet); color:var(--ink); border-color:var(--control); margin-top:10px; }
+  button.copy:hover { border-color:var(--ink); }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  :focus-visible { outline:2px solid var(--pencil); outline-offset:2px; }
+  .warn { background:var(--red-tint); border:1px solid var(--red-line); border-left:4px solid var(--red); color:var(--red);
+          border-radius:6px; padding:14px 16px; margin:20px 0; }
+  .warn strong { display:block; margin-bottom:4px; }
+  .private { border-top-color:var(--red); }
+  .private h2 { color:var(--red); }
+  .status { min-height:1.4em; color:var(--green); font-size:.95rem; margin-left:10px; }
+  ol { padding-left: 1.3em; } li { margin: 6px 0; }
+  code { font-family:var(--mono); background:var(--inset); color:var(--ink); padding:1px 5px; border-radius:4px; font-size:.88em; }
+  #out[hidden] { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <div class="mast"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="var(--ink)"/><path d="M19 55 L25 9 M45 55 L39 9" stroke="var(--paper)" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M20.04 47 H43.96" stroke="var(--paper)" stroke-width="4.2" stroke-linecap="butt"/><path d="M21.15 38.5 H42.85" stroke="var(--paper)" stroke-width="4.2" stroke-linecap="butt"/><path d="M22.26 30 H41.74" stroke="var(--paper)" stroke-width="4.2" stroke-linecap="butt"/><path d="M23.37 21.5 H40.63" stroke="var(--paper)" stroke-width="4.2" stroke-linecap="butt"/><path d="M20.48 13 H43.52" stroke="var(--mark-top)" stroke-width="5.5" stroke-linecap="round"/></svg>Lead Desk<span>Setup tool</span></div>
+  <h1>Notification keys</h1>
+  <p class="lead">This page makes the pair of keys Lead Desk needs to send alerts to phones and browsers
+    (they are called VAPID keys). It works entirely on this computer: nothing you see here is sent anywhere.</p>
+
+  <div class="warn" role="note">
+    <strong>Never put the private key in config.js.</strong>
+    config.js is public: anyone on the internet can read it. The private key goes only into GitHub Secrets.
+    If a private key ever ends up in config.js, delete it and make a new pair here.
+  </div>
+
+  <p><button class="primary" id="make" type="button">Make a new pair of keys</button>
+     <span class="status" id="status" role="status"></span></p>
+
+  <div id="out" hidden>
+    <div class="card">
+      <h2>Public key: paste into config.js as vapidPublicKey</h2>
+      <p>On GitHub open <code>config.js</code>, press the pencil icon, and paste it between the quotation marks of
+        <code>vapidPublicKey: ""</code>. Then press Commit changes.</p>
+      <textarea id="public" rows="3" readonly aria-label="Public key"></textarea>
+      <button class="copy" type="button" data-copy="public">Copy public key</button>
+    </div>
+    <div class="card private">
+      <h2>Private key: paste into GitHub Secrets as VAPID_PRIVATE_KEY</h2>
+      <p>On GitHub open Settings, then Secrets and variables, then Actions, then New repository secret.
+        Name: <code>VAPID_PRIVATE_KEY</code>. Secret: this key.</p>
+      <textarea id="private" rows="2" readonly aria-label="Private key"></textarea>
+      <button class="copy" type="button" data-copy="private">Copy private key</button>
+    </div>
+    <div class="card">
+      <h2>Then</h2>
+      <ol>
+        <li>Save both keys before you close or reload this page. A new press makes a different pair.</li>
+        <li>On GitHub open the Actions tab, choose <strong>Setup check</strong> and press <strong>Run workflow</strong>.
+          The Push notifications line should say OK.</li>
+        <li>On each phone or computer, open the dashboard, then Settings, and turn notifications on.</li>
+      </ol>
+      <p>If you replace the keys later, every device has to turn notifications on again.</p>
+    </div>
+  </div>
+
+  <p id="nocrypto" class="warn" hidden>This browser cannot make keys here. Open this page from your
+    GitHub Pages site (the address that starts https://) in Chrome, Edge or Firefox.</p>
+</main>
+<script>
+(function () {
+  "use strict";
+  function b64url(bytes) {
+    var s = "";
+    bytes = new Uint8Array(bytes);
+    for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  var make = document.getElementById("make");
+  var status = document.getElementById("status");
+  var subtle = window.crypto && window.crypto.subtle;
+  if (!subtle) {
+    make.disabled = true;
+    document.getElementById("nocrypto").hidden = false;
+    return;
+  }
+  make.addEventListener("click", async function () {
+    make.disabled = true;
+    status.textContent = "Making keys...";
+    try {
+      var pair = await subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+      var jwk = await subtle.exportKey("jwk", pair.privateKey);
+      var raw = await subtle.exportKey("raw", pair.publicKey);      // 65 bytes, starts with 0x04
+      if (new Uint8Array(raw).length !== 65 || !jwk.d) throw new Error("unexpected key shape");
+      document.getElementById("public").value = b64url(raw);
+      document.getElementById("private").value = jwk.d.replace(/=+$/, "");   // already base64url
+      document.getElementById("out").hidden = false;
+      status.textContent = "Done. Copy each key to its place.";
+      make.textContent = "Make a different pair";
+    } catch (e) {
+      status.textContent = "Could not make keys: " + e.message;
+    } finally {
+      make.disabled = false;
+    }
+  });
+  document.querySelectorAll("button[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", async function () {
+      var box = document.getElementById(btn.getAttribute("data-copy"));
+      var label = btn.textContent;
+      try {
+        await navigator.clipboard.writeText(box.value);
+      } catch (e) {
+        box.focus(); box.select();
+        try { document.execCommand("copy"); } catch (e2) { /* the key stays selected: press Ctrl+C */ }
+      }
+      btn.textContent = "Copied";
+      setTimeout(function () { btn.textContent = label; }, 1800);
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+# =====================================================================
+# The fact-check ladder: your newsroom's own boxes for levels 3, 4 and 5.
+#
+# These boxes appear on EVERY lead, whatever the AI writes. The AI may add
+# up to `ai_suggestions_per_level` extra boxes of its own, shown with
+# "AI suggests:" in front. Assign stays locked until every box is ticked.
+#
+# Rule of thumb from the Lead Desk design: if breaking a rule could put the
+# newsroom in court, it is a box here, not a sentence in the AI's prompt.
+#
+# Edit the wording freely. Keep each box short and checkable.
+# `when` adds a box only for some leads:
+#   source:   source ids from sources.yaml
+#   category: Courts, Land, Legislation, Parliament, Prosecutions,
+#             Public Finance, Data Protection, Other
+#   severity: High, Medium, Low
+# A `when` matches if ANY of its lists matches.
+#
+# The level NAMES (3 Source authority, 4 Corroboration, 5 Legal and ethics)
+# are fixed by the ladder design; only the boxes are set here.
+# Put every box in double quotes. If you make a mistake, the morning run
+# stops before doing anything and its log says exactly what to fix.
+# =====================================================================
+
+ai_suggestions_per_level: 2
+
+levels:
+  "3":
+    always:
+      - "The issuing authority is confirmed against the source document"
+      - "Dates, deadlines and places are checked against the source"
+      - "The quote, read in the source, means what the summary says it means"
+  "4":
+    always:
+      - "A second document or source supports the lead"
+  "5":
+    always:
+      - "No court order, reporting restriction or pending case (sub judice) limits what we can say"
+      - "Defamation: the lead says only what the document says, attributed to it, and suggests no guilt"
+      - "Naming people is fair and necessary, no minor or victim of a sexual offence is identified, and personal data is used only as the story needs"
+    extra:
+      - when: {source: [odpp, kenya_law_judgments], category: [Prosecutions, Courts]}
+        box: "Sub judice: if a case about this is pending in court, report only what the charge sheet or court record says, and do not suggest guilt"
+      - when: {severity: [High]}
+        box: "High severity: a senior editor or the legal desk has cleared this lead"

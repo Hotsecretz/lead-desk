@@ -1,0 +1,20 @@
+# This content is made available subject to our Terms of Use at /terms-of-use/
+User-agent: *
+Content-Signal: ai-train=no, search=yes, ai-input=no
+Allow: /
+Disallow: /api/
+Disallow: /accounts/
+Disallow: /my/
+Disallow: /user/
+Disallow: /purchase/
+Disallow: /judgments/
+Disallow: /gazettes/
+Crawl-delay: 5
+Sitemap: https://new.kenyalaw.org/sitemap.xml
+Disallow: /search/
+Disallow: /akn/*/provision/*
+Disallow: /akn/ke/judgment/
+Disallow: /akn/ke/officialGazette/
+
+User-agent: ClaudeBot
+Disallow: /

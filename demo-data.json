@@ -1,0 +1,331 @@
+{
+  "_note": "EVERYTHING HERE IS INVENTED for demonstrating the dashboard design.",
+  "leads": [
+    {
+      "id": 1,
+      "document_id": 101,
+      "created_at": "2026-11-19T06:17:00+00:00",
+      "headline": "EXAMPLE: State moves to compulsorily acquire 214 parcels in Nakuru for bypass construction",
+      "summary": "Invented example. A notice under the Land Act lists 214 parcels earmarked for compulsory acquisition along the proposed eastern bypass. Owners have 30 days to submit claims.",
+      "quote": "the National Land Commission intends to acquire the parcels of land described in the Schedule for the construction of the Nakuru Eastern Bypass",
+      "quote_verified": true,
+      "figures_checked": [
+        {
+          "figure": "214",
+          "found": true
+        },
+        {
+          "figure": "30 days",
+          "found": true
+        }
+      ],
+      "figures_ok": true,
+      "category": "Land",
+      "severity": "High",
+      "severity_rule": "HIGH: affects many identifiable people and a tight statutory deadline",
+      "angle_title": "Breaking: who is affected and what the 30-day window means",
+      "angle_body": "Names, parcel counts and the claims deadline, with the notice as the document of record.",
+      "more_angles": [
+        {
+          "type": "Investigative",
+          "text": "Cross-reference parcel numbers against earlier land disputes. Any transfers shortly before gazettement?"
+        },
+        {
+          "type": "Solutions",
+          "text": "A claims guide for affected owners, with deadlines and free legal help."
+        }
+      ],
+      "follow_ups": [
+        "Request the full parcel schedule from the NLC and match against the land registry.",
+        "Which valuers were appointed, and by whom?"
+      ],
+      "legal_flags": "LEGAL: the notice names individual parcel owners. Naming them is lawful (it is a public document), but weigh fairness before naming anyone.\nVERIFY: confirm the 30-day deadline from the notice date, not today's date.\nPUBLIC INTEREST: 214 parcels of land and public money for compensation.",
+      "human_checks": {
+        "3": [
+          "The issuing authority is confirmed against the source document",
+          "Dates, deadlines and places are checked against the source",
+          "The quote, read in the source, means what the summary says it means",
+          "AI suggests: Issuing authority correct (NLC, not the Ministry)",
+          "AI suggests: 30-day deadline read correctly from the notice"
+        ],
+        "4": [
+          "A second document or source supports the lead",
+          "AI suggests: A second document supports the lead (NLC site, prior gazette, court record)"
+        ],
+        "5": [
+          "No court order, reporting restriction or pending case (sub judice) limits what we can say",
+          "Defamation: the lead says only what the document says, attributed to it, and suggests no guilt",
+          "Naming people is fair and necessary, no minor or victim of a sexual offence is identified, and personal data is used only as the story needs",
+          "High severity: a senior editor or the legal desk has cleared this lead"
+        ]
+      },
+      "model": "EXAMPLE (no model)",
+      "prompt_version": "lead-v1.1",
+      "rules_sha256": "example0000",
+      "raw": {
+        "_checks": {
+          "quote_page": 2
+        }
+      },
+      "part_label": "Gazette Notice No. 0000",
+      "doc_url": "https://example.org/demo-gazette",
+      "doc_file_url": null,
+      "doc_title": "EXAMPLE Kenya Gazette notice",
+      "doc_published_on": "2026-11-13",
+      "doc_fetched_at": "2026-11-19T06:17:00+00:00",
+      "doc_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "doc_bytes": 210000,
+      "doc_extraction": "pdf-text",
+      "doc_manual": false,
+      "source_id": "kenya_gazette",
+      "source_short_name": "Gazette",
+      "source_name": "Gazette",
+      "status": "new",
+      "status_by": null,
+      "status_at": null
+    },
+    {
+      "id": 2,
+      "document_id": 102,
+      "created_at": "2026-11-19T06:17:00+00:00",
+      "headline": "EXAMPLE: ODPP approves charges over KES 480 million tender",
+      "summary": "Invented example. A press statement says the Director has consented to charges against three county procurement officers over a KES 480 million tender.",
+      "quote": "the Director of Public Prosecutions has approved charges against three officials",
+      "quote_verified": true,
+      "figures_checked": [
+        {
+          "figure": "KES 480 million",
+          "found": false
+        },
+        {
+          "figure": "three",
+          "found": true
+        }
+      ],
+      "figures_ok": false,
+      "category": "Prosecutions",
+      "severity": "Medium",
+      "severity_rule": "MEDIUM: institutional step in a running matter",
+      "angle_title": "What the charges are, and what happens at plea",
+      "angle_body": "Stay with the ODPP's own words. No one has taken a plea yet.",
+      "more_angles": [],
+      "follow_ups": [
+        "When and where is plea taking?"
+      ],
+      "legal_flags": "LEGAL: do not state or imply guilt. Use 'charged with' only after arraignment; until then, 'the ODPP has approved charges'.\nVERIFY: the amount in the statement could not be matched (see level 2).",
+      "human_checks": {
+        "3": [
+          "The issuing authority is confirmed against the source document",
+          "Dates, deadlines and places are checked against the source",
+          "The quote, read in the source, means what the summary says it means",
+          "AI suggests: Names and county spelled as in the statement"
+        ],
+        "4": [
+          "A second document or source supports the lead",
+          "AI suggests: Court record of arraignment, once available"
+        ],
+        "5": [
+          "No court order, reporting restriction or pending case (sub judice) limits what we can say",
+          "Defamation: the lead says only what the document says, attributed to it, and suggests no guilt",
+          "Naming people is fair and necessary, no minor or victim of a sexual offence is identified, and personal data is used only as the story needs",
+          "Sub judice: if a case about this is pending in court, report only what the charge sheet or court record says, and do not suggest guilt",
+          "AI suggests: Wording avoids implying guilt"
+        ]
+      },
+      "model": "EXAMPLE (no model)",
+      "prompt_version": "lead-v1.1",
+      "rules_sha256": "example0000",
+      "raw": {
+        "_checks": {
+          "quote_page": 2
+        }
+      },
+      "part_label": "",
+      "doc_url": "https://example.org/demo-odpp",
+      "doc_file_url": null,
+      "doc_title": "EXAMPLE ODPP press statement",
+      "doc_published_on": "2026-11-12",
+      "doc_fetched_at": "2026-11-19T06:17:00+00:00",
+      "doc_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "doc_bytes": 210000,
+      "doc_extraction": "pdf-text",
+      "doc_manual": false,
+      "source_id": "odpp",
+      "source_short_name": "ODPP",
+      "source_name": "ODPP",
+      "status": "new",
+      "status_by": null,
+      "status_at": null
+    },
+    {
+      "id": 3,
+      "document_id": 103,
+      "created_at": "2026-11-19T06:17:00+00:00",
+      "headline": "EXAMPLE: High Court certifies Finance Act petition as urgent",
+      "summary": "Invented example. The court certified a petition challenging sections of the Finance Act as urgent and set a hearing within 14 days.",
+      "quote": "",
+      "quote_verified": false,
+      "figures_checked": [],
+      "figures_ok": true,
+      "category": "Courts",
+      "severity": "Medium",
+      "severity_rule": "MEDIUM: procedural step in a running matter",
+      "angle_title": "The hearing clock: what to watch for in the next 14 days",
+      "angle_body": "Diary the hearing date.",
+      "more_angles": [],
+      "follow_ups": [
+        "Who are the petitioners and the interested parties?"
+      ],
+      "legal_flags": "LEGAL: the matter is before court. Report the proceedings fairly and accurately, and avoid commentary that could prejudice it (sub judice).\nPUBLIC INTEREST: a challenge to a national tax law.",
+      "human_checks": {
+        "3": [
+          "The issuing authority is confirmed against the source document",
+          "Dates, deadlines and places are checked against the source",
+          "The quote, read in the source, means what the summary says it means",
+          "AI suggests: Case number and court station correct"
+        ],
+        "4": [
+          "A second document or source supports the lead",
+          "AI suggests: Cause list entry matches"
+        ],
+        "5": [
+          "No court order, reporting restriction or pending case (sub judice) limits what we can say",
+          "Defamation: the lead says only what the document says, attributed to it, and suggests no guilt",
+          "Naming people is fair and necessary, no minor or victim of a sexual offence is identified, and personal data is used only as the story needs",
+          "Sub judice: if a case about this is pending in court, report only what the charge sheet or court record says, and do not suggest guilt"
+        ]
+      },
+      "model": "EXAMPLE (no model)",
+      "prompt_version": "lead-v1.1",
+      "rules_sha256": "example0000",
+      "raw": {
+        "_checks": {
+          "quote_page": null
+        }
+      },
+      "part_label": "",
+      "doc_url": "https://example.org/demo-kenyalaw",
+      "doc_file_url": null,
+      "doc_title": "EXAMPLE petition",
+      "doc_published_on": "2026-11-18",
+      "doc_fetched_at": "2026-11-19T06:17:00+00:00",
+      "doc_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "doc_bytes": 210000,
+      "doc_extraction": "pdf-text",
+      "doc_manual": false,
+      "source_id": "kenya_law_judgments",
+      "source_short_name": "Kenya Law",
+      "source_name": "Kenya Law",
+      "status": "new",
+      "status_by": null,
+      "status_at": null
+    }
+  ],
+  "sources": [
+    {
+      "id": "odpp",
+      "name": "ODPP · News & press statements",
+      "enabled": true,
+      "last_status": "ok",
+      "last_checked_at": "2026-11-19T06:17:00+00:00",
+      "last_new_count": 1,
+      "last_error": null
+    },
+    {
+      "id": "hansard_na",
+      "name": "Hansard · National Assembly",
+      "enabled": true,
+      "last_status": "ok",
+      "last_checked_at": "2026-11-19T06:17:00+00:00",
+      "last_new_count": 2,
+      "last_error": null
+    },
+    {
+      "id": "hansard_senate",
+      "name": "Hansard · Senate",
+      "enabled": true,
+      "last_status": "stale",
+      "last_checked_at": "2026-11-19T06:17:00+00:00",
+      "last_new_count": 0,
+      "last_error": null
+    },
+    {
+      "id": "statement_tracker_na",
+      "name": "Statement Tracker · National Assembly",
+      "enabled": true,
+      "last_status": "down",
+      "last_checked_at": "2026-11-19T06:17:00+00:00",
+      "last_new_count": 0,
+      "last_error": "EXAMPLE: the page layout has changed. Update link_scope in sources.yaml."
+    },
+    {
+      "id": "na_bills",
+      "name": "National Assembly Bills",
+      "enabled": false,
+      "last_status": "never",
+      "last_checked_at": null,
+      "last_new_count": 0,
+      "last_error": "Switched off: most bill PDFs are scanned images. Needs OCR first."
+    },
+    {
+      "id": "kenya_law_judgments",
+      "name": "Kenya Law · Judgments",
+      "enabled": false,
+      "last_status": "never",
+      "last_checked_at": null,
+      "last_new_count": 0,
+      "last_error": "Needs written permission from Kenya Law (robots.txt: ai-input=no)"
+    },
+    {
+      "id": "kenya_gazette",
+      "name": "Kenya Gazette",
+      "enabled": false,
+      "last_status": "never",
+      "last_checked_at": null,
+      "last_new_count": 0,
+      "last_error": "Needs written permission from Kenya Law (robots.txt: ai-input=no)"
+    }
+  ],
+  "run": {
+    "model": "Demo data",
+    "started_at": "2026-11-19T06:17:00+00:00",
+    "status": "demo"
+  },
+  "checks": [
+    {
+      "lead_id": 1,
+      "level": 3,
+      "item_index": 0,
+      "checked": true
+    }
+  ],
+  "submissions": [
+    {
+      "id": 3,
+      "url": "https://odpp.go.ke/example-statement/",
+      "editor_email": "editor@example.org",
+      "created_at": "2026-11-19T07:40:00+00:00",
+      "processed_at": null,
+      "document_id": null,
+      "error": null
+    },
+    {
+      "id": 2,
+      "url": "https://www.parliament.go.ke/example-order-paper.pdf",
+      "editor_email": "editor@example.org",
+      "created_at": "2026-11-18T15:10:00+00:00",
+      "processed_at": "2026-11-19T06:20:00+00:00",
+      "document_id": 4,
+      "error": null
+    },
+    {
+      "id": 1,
+      "url": "https://new.kenyalaw.org/akn/ke/judgment/example",
+      "editor_email": "editor@example.org",
+      "created_at": "2026-11-18T09:05:00+00:00",
+      "processed_at": "2026-11-19T06:19:00+00:00",
+      "document_id": null,
+      "error": "Refused: the site's robots.txt does not allow automated tools to read this page."
+    }
+  ]
+}

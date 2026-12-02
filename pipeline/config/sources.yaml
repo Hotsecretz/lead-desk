@@ -1,0 +1,200 @@
+# =====================================================================
+# DatabAIz sources: the ONLY file you edit to add, remove or switch off
+# a source. You never edit index.html to change sources again.
+#
+# Each source needs:
+#   id          short unique name, no spaces (used in the database)
+#   name        what editors see in "Source health"
+#   short_name  the tag on lead cards (matches the dashboard filters)
+#   kind        how to read the source (see the list below)
+#   url         the page or feed to watch
+#   enabled     true = checked every run, false = skipped
+#
+# Kinds the pipeline understands:
+#   kenyalaw_listing  a Kenya Law (new.kenyalaw.org) listing page
+#   rss               an RSS or Atom feed
+#   wordpress         a WordPress site's built-in posts API (/wp-json/)
+#   html_links        any page; collects links matching `link_pattern`
+#
+# Optional per source:
+#   max_items     how many newest items to look at per run (default 15)
+#   triage        keywords that make a document worth sending to the AI.
+#                 Leave out to send the start of every document (fine for
+#                 short press releases).
+#   split         'gazette_notices' splits a Gazette into its notices
+#   link_pattern  (html_links only) regular expression for document links
+#   link_scope    (html_links only) CSS selector of the page area to search.
+#                 If the page no longer has it, the source shows Down with
+#                 "the page layout has changed" (it never guesses).
+#   permission    a note of the written permission you received, e.g.
+#                 "Email from Kenya Law, 2 Dec 2026, ref ABC". Only fill this
+#                 in when it is TRUE. It lifts the robots.txt block.
+#
+# THE ROBOTS.TXT RULE (built into the pipeline, cannot be skipped by accident)
+#   Before reading any site, the pipeline reads that site's robots.txt.
+#   If the site asks automated tools not to visit a page, OR says
+#   "ai-input=no" (do not feed our content to AI), the item is skipped and
+#   the reason appears in Source health. Kenya Law's platform says both
+#   for judgments and gazettes, so those two sources are OFF until the
+#   newsroom has written permission from Kenya Law (NCLR).
+#
+# STATUS OF EACH SOURCE (be honest with editors about this):
+#   enabled: true  = checked against the live site on 19 Nov 2026;
+#                    re-run `python -m databaiz.run --live-check` if one shows Down.
+#   enabled: false = needs permission, or not yet confirmed live.
+# =====================================================================
+
+sources:
+  # ---------------- ON by default ------------------------------------
+  # Parliament pages: every page also shows a site-wide "latest documents"
+  # box (Order Paper, recent Hansards). link_scope keeps us inside the
+  # page's own list. Checked against the live site on 19 Nov 2026.
+  - id: odpp
+    name: "ODPP · News & press statements"
+    short_name: "ODPP"
+    kind: wordpress
+    url: "https://odpp.go.ke/"
+    enabled: true
+    max_items: 15
+
+  - id: hansard_na
+    name: "Hansard · National Assembly"
+    short_name: "Hansard NA"
+    kind: html_links
+    url: "https://www.parliament.go.ke/the-national-assembly/house-business/hansard"
+    link_pattern: '/sites/default/files/.*\.pdf$'
+    link_scope: "#block-gavias-vinor-content"
+    enabled: true
+    max_items: 6
+    # Words that signal a story. Everyday parliamentary words ("statement",
+    # "county", "million") were removed on 19 Nov 2026: they appear in
+    # almost every sitting and would fill the AI budget with routine debate.
+    triage: &parliament_triage
+      - "tender"
+      - "procurement"
+      - "Auditor-General"
+      - "audit query"
+      - "misappropriat"
+      - "embezzl"
+      - "irregular"
+      - "unaccounted"
+      - "loss of public funds"
+      - "pending bills"
+      - "compensation"
+      - "land grabbing"
+      - "petition"
+      - "billion"
+
+  - id: hansard_senate
+    name: "Hansard · Senate"
+    short_name: "Hansard Senate"
+    kind: html_links
+    url: "https://www.parliament.go.ke/the-senate/house-business/hansard"
+    link_pattern: '/sites/default/files/.*\.pdf$'
+    link_scope: "#block-gavias-vinor-content"
+    enabled: true
+    max_items: 6
+    triage: *parliament_triage
+
+  - id: na_bills
+    name: "National Assembly Bills"
+    short_name: "NA Bills"
+    kind: html_links
+    url: "https://www.parliament.go.ke/the-national-assembly/house-business/bills"
+    link_pattern: '/sites/default/files/.*\.pdf$'
+    link_scope: "#block-gavias-vinor-content .post-title"
+    enabled: false          # most bill PDFs are scanned images (no text). Needs OCR first.
+    max_items: 8
+
+  - id: senate_bills
+    name: "Senate Bills"
+    short_name: "Senate Bills"
+    kind: html_links
+    url: "https://www.parliament.go.ke/the-senate/house-business/bills"
+    link_pattern: '/sites/default/files/.*\.pdf$'
+    link_scope: "#block-gavias-vinor-content .post-title"
+    enabled: false          # most bill PDFs are scanned images (no text). Needs OCR first.
+    max_items: 8
+
+  - id: statement_tracker_na
+    name: "Statement Tracker · National Assembly"
+    short_name: "Statement Tracker"
+    kind: html_links
+    url: "https://www.parliament.go.ke/the-national-assembly/house-business/statement-tracker"
+    link_pattern: '/sites/default/files/.*\.pdf$'
+    link_scope: "#block-gavias-vinor-content"
+    enabled: true
+    max_items: 3
+
+  # Bills (na_bills, senate_bills) above are OFF: on 19 Nov 2026, 5 of the
+  # 6 newest bill PDFs were scanned images with no text layer, so the AI
+  # would get nothing to read. Switch on once OCR is added (parked).
+
+  # ---------------- OFF: needs written permission ---------------------
+  # Kenya Law's robots.txt disallows /judgments/, /gazettes/,
+  # /akn/ke/judgment/ and /akn/ke/officialGazette/ and declares
+  # "Content-Signal: ai-train=no, search=yes, ai-input=no".
+  # Write to Kenya Law (NCLR) first. If they agree, add
+  #   permission: "<who, when, reference>"   and set enabled: true.
+  - id: kenya_law_judgments
+    name: "Kenya Law · Judgments"
+    short_name: "Kenya Law"
+    kind: kenyalaw_listing
+    url: "https://new.kenyalaw.org/judgments/all/"
+    enabled: false
+    max_items: 20
+    triage:
+      - "county government"
+      - "procurement"
+      - "tender"
+      - "corruption"
+      - "public funds"
+      - "land"
+      - "constitutional"
+      - "judicial review"
+      - "election"
+      - "data protection"
+      - "attorney general"
+      - "cabinet secretary"
+
+  - id: kenya_gazette
+    name: "Kenya Gazette"
+    short_name: "Gazette"
+    kind: kenyalaw_listing
+    url: "https://new.kenyalaw.org/gazettes/{year}"     # {year} becomes the current year
+    enabled: false
+    max_items: 4
+    split: gazette_notices
+    triage:
+      - "compulsory acquisition"
+      - "intends to acquire"
+      - "National Land Commission"
+      - "tender"
+      - "appointment"
+      - "revocation"
+      - "dissolution"
+      - "Public Finance Management"
+      - "Ethics and Anti-Corruption"
+      - "inquiry"
+      - "auction"
+      - "winding up"
+
+  # ---------------- OFF: not yet confirmed live -----------------------
+  - id: odpc_determinations
+    name: "ODPC Determinations"
+    short_name: "ODPC"
+    kind: html_links
+    url: "https://odpc.go.ke/{year}-determinations/"
+    link_pattern: '/wp-content/uploads/.*\.pdf$'
+    enabled: false          # robots.txt allows it and the listing parsed on 19 Nov 2026;
+                            # switch on after Grace reads a few determinations herself
+    max_items: 5
+
+  - id: auditor_general
+    name: "Auditor General Reports"
+    short_name: "Auditor General"
+    kind: html_links
+    url: "https://www.oagkenya.go.ke/"
+    link_pattern: '/wp-content/uploads/.*\.pdf$'
+    enabled: false          # site was "Under Maintenance" on 19 Nov 2026; re-check with --live-check
+    max_items: 5
