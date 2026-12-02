@@ -14,7 +14,7 @@
 // the end of a line. If one goes missing, the dashboard shows a red message
 // saying config.js could not be read.
 window.DATABAIZ_CONFIG = {
-  supabaseUrl: "https://cetwdoplhdqyrikxdski.supabase.co/rest/v1/",                 // e.g. "https://abcdefghijkl.supabase.co"
+  supabaseUrl: "https://cetwdoplhdqyrikxdski.supabase.co",                 // e.g. "https://abcdefghijkl.supabase.co"
   supabasePublishableKey: "sb_publishable_AZ-zCxRBCkdWk3-W8WZBoA_8O_cidd3",      // e.g. "sb_publishable_..."
   githubRepo: "Hotsecretz/lead-desk", // used for "Edit in GitHub" links
 
