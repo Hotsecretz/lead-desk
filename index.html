@@ -17,73 +17,63 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Schibsted+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
    <style>
-/* Lead Desk · "paper and blue pencil".
-   Paper ground, deep ink, one signature accent: the editor's blue pencil.
-   Colour that means something is kept for meaning only:
-   red = legal risk and failures, amber = a person must act, green = cleared. */
-   /* Pale blue background and white cards */
+      /* ===== Lead Desk custom theme (keep at the very bottom) ===== */
 :root {
   color-scheme: light;
-
   --paper: #EAF2FC;
   --sheet: #FFFFFF;
   --inset: #E3EFFF;
   --hover: #F1F6FD;
-
   --ink: #0D3155;
   --body: #263B50;
   --muted: #64788D;
   --faint: #8191A3;
-
   --rule: #D9E5F3;
   --rule-2: #C4D5E8;
   --control: #8A9FB5;
 }
-   /* Dark navy navigation bar */
+
 .topbar {
   background: #0F2F5C;
   border-bottom: 0;
   box-shadow: none;
 }
-
 .brand { color: #FFFFFF; }
-
-.tab { color: #B9C8DE; }
-.tab:hover { color: #FFFFFF; }
-.tab.on { color: #FFFFFF; }
-.tab.on::after { background: #4A90E2; }
-
-.tab .bub {
-  background: #4A90E2;
-  color: #FFFFFF;
+.brand::after {
+  content: "DATABAIZ";
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  color: #8DB8F0;
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
 }
-
+.tab { color: #B9C8DE; }
+.tab:hover, .tab.on { color: #FFFFFF; }
+.tab.on::after { background: #4A90E2; }
+.tab .bub { background: #4A90E2; color: #FFFFFF; }
 .topbar .pill {
   color: #E6EEF9;
   background: rgba(255, 255, 255, 0.10);
   border-radius: 999px;
   padding: 6px 14px;
 }
-
 #pillRun { border-left: 0; }
-
 button.pill { color: #FFFFFF; }
 button.pill:hover { background: rgba(255, 255, 255, 0.18); }
-
-.topbar .helpbtn {
-  background: #FFFFFF;
-  color: #0F2F5C;
-  border-color: #FFFFFF;
-}
-    
-:root{
+.topbar .helpbtn { background: #FFFFFF; color: #0F2F5C; border-color: #FFFFFF; }
+/* Lead Desk · "paper and blue pencil".
+   Paper ground, deep ink, one signature accent: the editor's blue pencil.
+   Colour that means something is kept for meaning only:
+   red = legal risk and failures, amber = a person must act, green = cleared. */
    /* Pale blue background and white cards */
-:root {
-   --paper:#F4EFE6; --sheet:#FBF8F2; --inset:#EFE8DC; --hover:#F1EBE0;
-   --paper:#EAF2FC;
---sheet:#FFFFFF;
---inset:#E3EFFF;
---hover:#F1F6FD;
+red = legal risk and failures, amber = a person must act, green = cleared. */
+:root{
+  --serif:"Newsreader","Iowan Old Style","Charter","Georgia",serif;
+  --sans:...
+ 
   --serif:"Newsreader","Iowan Old Style","Charter","Georgia",serif;
   --sans:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
